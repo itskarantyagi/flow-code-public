@@ -17,4 +17,4 @@ body:
     id: area
     attributes:
       label: Area
-      options: [Explain charts, Pull request flow, Discover, Workflow board, Skill runs, AI connections, Setup and onboarding, Other]
+      options: [Explain charts, Pull request flow, Discover, Workflow board, Tasks handed to my assistant, AI connections, Setup and onboarding, Other]

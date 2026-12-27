@@ -1,6 +1,6 @@
 # Security policy
 
-Flow reads your code, starts MCP servers you allow, and can run Claude Code skills in a sandbox, so security reports matter a lot to us.
+Flow reads your code, starts MCP servers you allow, and hands tasks to your own AI assistant, so security reports matter a lot to us.
 
 ## Reporting a problem
 
@@ -18,6 +18,6 @@ Only the latest release on the Visual Studio Marketplace and Open VSX gets fixes
 ## Especially interesting
 
 - A token or secret reaching a log, the Output channel, a chart, a prompt, usage counts or a URL.
-- A skill run writing outside its folder, or reaching the network it shouldn't.
+- A task reaching your assistant without you pressing Send, or carrying a secret Flow should have removed.
 - An MCP server or tool starting or being called without your approval.
 - Flow's local drawing pipe accepting a connection it shouldn't.

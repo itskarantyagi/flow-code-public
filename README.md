@@ -18,9 +18,11 @@ GitHub Copilot, Claude Code, Codex, Cursor's agent and other assistants that sup
 | Claude Code, Codex | In its chat. | Adds Flow's tools to the assistant's user settings with its own `mcp add` command, after you agree. Without the command on your PATH, Flow shows the command for you to run. |
 | Cline, Roo Code, Windsurf | In its chat. | Adds one `flow` entry to the assistant's settings file after you see exactly what changes. Nothing else in the file is touched. |
 | Continue and any other assistant that supports MCP | In its chat. | Shows the entry to add to its settings yourself. Flow writes no file. |
-| Command line agents (Claude Code, Codex, GitHub Copilot and Gemini CLIs) | Inside Flow, with the agent's read tools only. Off unless you turn on `flowcode.ai.cliAgents`. | Nothing to connect. Flow uses the sign-in you already have. |
+| Command line agents (Codex, GitHub Copilot and Gemini CLIs) | Inside Flow, with the agent's read tools only for charts. Tasks that change code run under the agent's own permission settings. Off unless you turn on `flowcode.ai.cliAgents`. | Nothing to connect. Flow uses the sign-in you already have. |
 
 In the assistant's chat, Flow fills in the question where the assistant allows it, and you press Send. The assistant explores with its own tools and draws through Flow's, and Flow checks every box against the code.
+
+When something needs code written, like fixing a review finding or a Code step on the workflow board, Flow hands it to your assistant as a task. The prompt lands in its chat, you press Send, and the assistant works as it normally would and tells Flow when it's done. Flow never writes code itself and holds no AI key.
 
 ## Quick start
 
@@ -32,12 +34,11 @@ In the assistant's chat, Flow fills in the question where the assistant allows i
 
 ![A pull request drawn as a Flow flowchart, with added, changed and removed boxes](https://raw.githubusercontent.com/itskarantyagi/flow-code-public/HEAD/media/screenshots/pr-flow.png)
 
-- **Explain, Deep and Fast.** Deep charts are built by your AI, which reads the code and draws one box at a time. Flow checks every box against the code, and leaves out and lists any step that doesn't match. Fast builds a quicker chart with an AI key you added in Accounts. Switch with **Deep | Fast** in the chat.
+- **Explain.** Charts are built by your AI, which reads the code and draws one box at a time. Flow checks every box against the code, and leaves out and lists any step that doesn't match. Ask a follow-up and your AI answers on the same chart, pointing at the boxes it means.
 - **Chart this file.** **Flow: Chart symbols in active file** charts the file open in the editor at once, on your machine, with no AI.
-- **Pull request flow.** **Flow: Open PR as flowchart** shows a pull request as added, changed and removed boxes. Click through to each file's diff, and ask for a review only when you want one.
-- **Discover.** **Flow: Search other sources** answers questions from local folders and the MCP servers you allowed, with every box tagged by its source.
-- **The workflow board.** Link Slack threads, Jira tickets, Confluence pages, Figma files and Google Docs to code and review steps. Sources read through your own MCP servers (see below).
-- **Skill runs.** Type a Claude Code skill like `/my-skill plan.md` and watch it run as a live flowchart.
+- **Pull request flow.** **Flow: Open PR as flowchart** shows every changed file at once, then your AI draws the pull request as added, changed and removed boxes, each checked against the PR's code. Click through to each file's diff, ask for a review only when you want one, and hand a finding's fix to your assistant.
+- **Discover.** **Flow: Search other sources** searches local folders and the MCP servers you allowed, then your AI charts the results you pick, with every box tagged by its source.
+- **The workflow board.** Link Slack threads, Jira tickets, Confluence pages, Figma files and Google Docs to code and review steps. Sources read through your own MCP servers (see below), and each AI step is a task your assistant does, with its progress on the board.
 
 ![Discover answering a question from other repositories and sources](https://raw.githubusercontent.com/itskarantyagi/flow-code-public/HEAD/media/screenshots/discover.png)
 
@@ -56,15 +57,14 @@ Flow has no server for your code. Your code and questions go only to the AI you 
 
 | What you do | What leaves your machine, and where it goes |
 |---|---|
-| Deep chart with Copilot inside Flow | The files Flow reads to answer, to your model's provider through VS Code: GitHub for Copilot, or the provider of a model you added with your own key. |
-| Deep chart in an assistant's chat | Whatever the assistant reads with its own tools, to that assistant's vendor, as when you use it directly. Flow's drawing tools run on your machine over a local pipe, with no network listener. |
-| Deep chart with a command line agent | The files the agent reads, to that agent's vendor, with your existing sign-in. |
-| Fast chart, and anything else run with an AI key from Accounts | The code excerpts Flow picked, to that provider, with your key. |
+| Chart or answer with Copilot inside Flow | The files Flow reads to answer, to your model's provider through VS Code: GitHub for Copilot, or the provider of a model you added with your own key. |
+| Chart or answer in an assistant's chat | Whatever the assistant reads with its own tools, to that assistant's vendor, as when you use it directly. Flow's drawing tools run on your machine over a local pipe, with no network listener. |
+| Chart or answer with a command line agent | The files the agent reads, to that agent's vendor, with your existing sign-in. |
+| Task handed to your assistant (a fix, a reply, a workflow board step) | The task and its inputs, to that assistant's vendor, as when you use it directly. Flow removes recognised secrets from the inputs first. |
 | Chart this file | Nothing. |
 | Pull request flow | Requests to GitHub with VS Code's own GitHub sign-in. Local git objects are used first. |
 | Discover | Search terms, never code from this window, to the MCP servers you allowed. |
 | Workflow sources | Requests to your Slack, Jira, Confluence, Figma or Google Drive MCP servers. Link-shared Google Docs are fetched from Google with no sign-in. |
-| Skill runs | Your prompt and the files the run reads, through your own Claude Code to Anthropic. Your MCP servers are not loaded in a run. |
 | Usage counts | Nothing, unless you turn sharing on (below). |
 
 **Secret files.** Flow never quotes, displays, stores or sends the content of `.env` and similar files. An assistant that reads with its own tools may still see them, as when you use it directly.
@@ -79,27 +79,25 @@ Flow has no server for your code. Your code and questions go only to the AI you 
 
 - Explain, PR flow, Discover and chat questions never change your files, git, GitHub or any MCP server. Flow's own tools can't write, and Copilot inside Flow can call nothing else.
 - An assistant working in its own chat keeps its own tools. Flow asks it to only read, and after the chart warns you about any file that changed.
-- Changing code only happens when you start it yourself: typing a skill command, pressing **Run skill**, or asking Flow to run a plan.
-- Pushes and pull requests always stop on an approval card showing the exact command. Flow then runs that fixed command itself. Force pushes and pushes to the default branch are refused.
+- Code changes only when you hand a task to your assistant yourself, with **Fix**, **Fix All**, **Reply** or a workflow board step, and press Send. The assistant works under its own permissions, as when you use it directly; Flow adds no sandbox and never presses Send.
+- The workflow board's pull request step asks before it commits and pushes, showing the branch, where it goes and the files.
 - Flow doesn't run in Restricted Mode, and checks workspace trust again before starting git or any other process.
 
-**Sealed git and the sandbox**
+**Sealed git**
 
 - Every git and gh process Flow starts gets a clean environment and overrides any repository setting that names a program (hooks, fsmonitor, filters, credential helpers).
-- Flow never runs a repository's git hooks in a folder a skill run worked in. **Run hooks in terminal** types the hook command for you to start once you've looked at what changed.
-- Skill runs are confined by Claude Code's OS sandbox. A run can write only inside its workspace folder, and never to git config, hooks, `.claude`, `.vscode`, `.cursor` or `.mcp.json`. If the sandbox isn't available, the run doesn't start.
 
 **MCP servers and folder access**
 
 - **Access setup** asks which local folders Flow may search, and finds the MCP servers you set up in VS Code, Cursor, Claude Code, Claude Desktop, Codex, Windsurf, Devin, Cline, Roo Code and Gemini CLI. It starts none of them until you choose **Use my MCP servers** (or pick them one by one).
 - A tool marked read-only is used, a tool marked destructive or not read-only is never used, and a tool that doesn't say is used only after you allow it. Each call is logged (server, tool, time, result) without its arguments or results.
-- An MCP server asks for approval again if its definition changes, or if a skill run worked in a folder its code comes from.
+- An MCP server asks for approval again if its definition changes.
 
 **Secrets**
 
-- AI provider keys and the GitHub sign-in are kept in VS Code's SecretStorage.
+- Flow holds no AI key. The GitHub sign-in is kept in VS Code's SecretStorage.
 - Tokens in your MCP and assistant settings go only to that server's own process or connection. When Connect edits an assistant's settings file, it shows only Flow's own entry.
-- Skill-run logs and approval cards are redacted of secrets before they are shown or saved.
+- Task inputs, run logs and saved tasks are redacted of secrets before they are sent, shown or saved.
 
 **Untrusted content**
 
@@ -112,23 +110,21 @@ Every setting has a working default. The ones you're most likely to change:
 
 | Setting | Default | What it does |
 |---|---|---|
-| `flowcode.ai.default` | `auto` | The AI that builds Deep charts. `auto` picks the best one in your editor. |
+| `flowcode.ai.default` | `auto` | The AI that builds charts, answers follow-ups and takes tasks. `auto` picks the best one in your editor. |
 | `flowcode.ai.backgroundModel` | empty | The model Copilot inside Flow uses, by id or family. |
-| `flowcode.charts.mode` | `deep` | Deep or Fast, unless you switch for one question. |
-| `flowcode.ai.cliAgents` | `false` | Let Flow build Deep charts with the command line agents you have installed. |
-| `flowcode.defaultProvider`, `flowcode.defaultModel` | Google AI | The AI key Fast charts and the workflow board use. |
-| `flowcode.discover.mode` | `ask` | `ask` shows the planned search first; `auto` searches allowed sources at once. |
-| `flowcode.skills.model`, `flowcode.skills.runBudgetUsd` | `claude-opus-5-5`, `5` | Model and cost limit for skill runs. A run pauses at its limit and asks before spending more. |
+| `flowcode.ai.cliAgents` | `false` | Let Flow use the command line agents you have installed, for charts and tasks. |
+| `flowcode.discover.mode` | `ask` | `ask` shows the sources to search first; `auto` searches allowed sources at once. |
 | `flowcode.usage.share` | `false` | Share anonymous feature counts. Only your user setting counts. |
 
 See the rest in the Settings UI under **Flow Code**.
 
 ## Limits
 
-- A Deep chart is as good as the AI that draws it. When too many of its steps fail the check, Flow says so and offers another assistant or Fast.
+- A chart is as good as the AI that draws it. When too many of its steps fail the check, Flow says so and offers another assistant.
 - When an assistant works in its own chat, Flow can't see its reads or cost, and can't stop it; Stop ends the chart on Flow's side.
 - Cursor shares no models with extensions, so Copilot inside Flow is not offered there.
-- Skill runs need Claude Code. On Windows, and on Linux without `bubblewrap`, Flow won't write files itself in a folder a skill run worked in and points you to Source Control instead.
+- A task waits for you to press Send in your assistant's chat. If nothing starts within 30 minutes, the prompt expires and you can copy it again.
+- Charts made with Fast mode in an earlier version open read-only. **Rebuild** draws them again with your AI.
 - Flow reads files on disk, so virtual workspaces aren't supported, and it skips files over 1 MB and binary files.
 
 ## Licence

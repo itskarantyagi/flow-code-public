@@ -9,10 +9,9 @@ Your code and your questions go only to the AI you pick, under that AI's own ter
 - **Copilot inside Flow.** The files Flow reads to answer go to your model's provider through VS Code: GitHub for Copilot, or the provider of a model you added with your own key.
 - **An assistant in its own chat** (such as Cursor's agent, Claude Code or Codex). The assistant reads with its own tools and sends what it reads to its vendor, as when you use it directly. Flow's drawing tools run on your computer over a local pipe, with no network listener.
 - **A command line agent.** The files it reads go to that agent's vendor, with the sign-in you already have.
-- **An AI key you added in Accounts** (Fast charts, the workflow board). The code excerpts Flow picked go to that provider, with your key.
+- **A task you hand to your assistant** (a fix, a reply to a review comment, a workflow board step). The task and its inputs go to that assistant and its vendor, as when you use it directly. Flow removes recognised secrets from the inputs first. Flow holds no AI key of its own.
 - **Pull requests** are read from GitHub with VS Code's own GitHub sign-in.
 - **Discover** sends search terms, never code from the open window, to the MCP servers you allowed.
-- **Skill runs** go through your own Claude Code to Anthropic.
 
 ## Secret files
 
@@ -60,7 +59,6 @@ Every event also carries these fields:
 | `chart.reviewed` | When another assistant reviews a chart | `assistant`, `reviewer`, `outcome` |
 | `chart.struggled` | When a chart shows the trouble banner | `assistant`, `modelFamily`, `failureRatio` |
 | `feature.used` | When you use a feature | `feature` |
-| `skill.run_finished` | When a skill run ends | `status` |
 | `error.shown` | When Flow shows an error | `category` |
 
 **Flow: See exactly what is sent** shows every value each field can take, and the events waiting to be sent right now.
@@ -73,9 +71,9 @@ Every event also carries these fields:
 ## What Flow keeps on your computer
 
 - **Charts and chat history**, in your editor's storage for Flow. Delete chats with **Delete** or **Delete all chats** in Flow's chat list.
-- **Skill run records**, redacted of secrets, in the same storage.
+- **Tasks waiting for your assistant**, and workflow board runs waiting on one, with secrets removed, in the workspace's storage for Flow, so they pick up again after a reload. They are removed when the task ends.
 - **AI connections.** The `flow` entry Connect added to an assistant's settings. Remove it with **Disconnect** in **Manage AI connections**.
-- **Secrets.** AI provider keys and the GitHub sign-in, in VS Code's SecretStorage. Remove them with **Disconnect** in Flow's Accounts view.
+- **Secrets.** The GitHub sign-in, in VS Code's SecretStorage. Remove it with **Disconnect** in Flow's Accounts view. AI keys stored by an earlier version of Flow are deleted, unread, when Flow starts.
 - **Usage counts waiting to be sent**, only while sharing is on.
 
 To remove everything, disconnect your AI connections and accounts first, then uninstall Flow and delete every folder named `flowcode.flow-code` under your editor's `globalStorage` and `workspaceStorage` folders.

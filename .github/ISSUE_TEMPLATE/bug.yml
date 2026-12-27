@@ -53,7 +53,7 @@ body:
     id: ai
     attributes:
       label: Which AI was drawing?
-      options: [GitHub Copilot inside Flow, Copilot Chat, Cursor's agent, Claude Code, Codex, Cline / Roo Code, Windsurf, A command line agent, Fast mode (API key), Not about a chart, Other]
+      options: [GitHub Copilot inside Flow, Copilot Chat, Cursor's agent, Claude Code, Codex, Cline / Roo Code, Windsurf, A command line agent, Not about a chart, Other]
   - type: textarea
     id: log
     attributes:
