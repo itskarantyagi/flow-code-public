@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and open-ended feedback
+    url: https://github.com/itskarantyagi/flow-code-public/discussions
+    about: Ask how something works, or share what you think of Flow.
+  - name: Report a security problem privately
+    url: https://github.com/itskarantyagi/flow-code-public/security/advisories/new
+    about: Please don't open a public issue for security problems.
+  - name: Privacy policy
+    url: https://github.com/itskarantyagi/flow-code-public/blob/HEAD/PRIVACY.md
+    about: What Flow sends, where it goes, and how to turn it off.

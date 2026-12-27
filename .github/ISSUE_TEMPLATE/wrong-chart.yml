@@ -1,0 +1,52 @@
+name: Wrong or weak chart
+description: A chart missed a step, showed a wrong one, or named things badly.
+labels: [chart-quality]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        These reports are how charts get better. Please **don't paste private code or file contents**. Describe the steps in words, or use a public repository if you can.
+  - type: input
+    id: question
+    attributes:
+      label: What did you ask?
+      placeholder: "How does a payment get refunded?"
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What was wrong?
+      multiple: true
+      options: [A step was missing, A step was wrong or not in the code, Arrows were wrong, Names were unclear, Too many steps were left out, It was too slow, It never finished]
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What the chart should have shown. A public repo link and commit help a lot.
+    validations:
+      required: true
+  - type: dropdown
+    id: ai
+    attributes:
+      label: Which AI was drawing?
+      options: [GitHub Copilot inside Flow, Copilot Chat, Cursor's agent, Claude Code, Codex, Cline / Roo Code, Windsurf, A command line agent, Fast mode (API key), Other]
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model (if you know it)
+      placeholder: "e.g. the model picked in Copilot"
+  - type: input
+    id: language
+    attributes:
+      label: Code language(s)
+      placeholder: "TypeScript, Go"
+  - type: input
+    id: flow-version
+    attributes:
+      label: Flow version
+      placeholder: "0.9.0"
