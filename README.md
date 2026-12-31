@@ -13,17 +13,14 @@ GitHub Copilot, Claude Code, Codex, Cursor's agent and other models that support
 | Model | How Flow uses it | What Connect does |
 |---|---|---|
 | GitHub Copilot in VS Code (or models you added with your own key) | Inside Flow. Flow runs a read-only loop with your Copilot models; they can only call Flow's read tools. | Nothing to connect. VS Code asks for its own permission the first time Flow uses Copilot. Requests count toward your Copilot plan. |
-| Copilot Chat | In its chat, through the Flow agent. | Registers Flow's drawing tools with VS Code. No file is written. |
-| Cursor's agent | In its chat. | Registers Flow's drawing tools through Cursor. No file is written. |
-| Claude Code | Inside Flow, when the `claude` command line is installed and signed in. Flow runs it in the background, your question and the answer stay in Flow's chat, and Claude Code's own chat does not open. Chart runs get Flow's read tools only; work that needs more runs under your own Claude Code permission settings. Tasks run this way too: a workflow board step, a fix or a plan you execute is done by Claude Code in the background and reports into Flow. The first time such a step needs to change files in a folder, Flow asks you once: "Let Claude edit files in this folder when a Flow step asks it to?" **Allow** is remembered for that folder and lets Claude create, change, move and delete files there; **Flow: Forget Claude edit permission for this folder** takes it back. Other shell commands and everything else still follow your Claude Code settings, and nothing can ask you a question in the background, so what those settings refuse stops the step, which says what was refused. Without the command line, Flow uses Claude Code's chat and says so before you send. | Nothing to connect for the command line: Flow uses the sign-in you already have and needs no setting. For its chat, the same as Codex. |
-| Codex | In its chat. | Adds Flow's tools to the model's user settings with its own `mcp add` command, after you agree. Without the command on your PATH, Flow shows the command for you to run. |
-| Cline, Roo Code, Windsurf | In its chat. | Adds one `flow` entry to the model's settings file after you see exactly what changes. Nothing else in the file is touched. |
-| Continue and any other model that supports MCP | In its chat. | Shows the entry to add to its settings yourself. Flow writes no file. |
+| Claude Code | Inside Flow, when the `claude` command line is installed and signed in. Flow runs it in the background, your question and the answer stay in Flow's chat, and Claude Code's own chat does not open. Chart runs get Flow's read tools only; work that needs more runs under your own Claude Code permission settings. Tasks run this way too: a workflow board step, a fix or a plan you execute is done by Claude Code in the background and reports into Flow. The first time such a step needs to change files in a folder, Flow asks you once: "Let Claude edit files in this folder when a Flow step asks it to?" **Allow** is remembered for that folder and lets Claude create, change, move and delete files there; **Flow: Forget Claude edit permission for this folder** takes it back. Other shell commands and everything else still follow your Claude Code settings, and nothing can ask you a question in the background, so what those settings refuse stops the step, which says what was refused. | Nothing to connect: Flow uses the sign-in you already have and needs no setting. |
 | Command line agents (Codex, GitHub Copilot and Gemini CLIs) | Inside Flow, with the agent's read tools only for charts. Tasks that change code run under the agent's own permission settings. Off unless you turn on `flowcode.ai.cliAgents`. | Nothing to connect. Flow uses the sign-in you already have. |
 
-In the model's own chat, Flow fills in the question where the model allows it, and you press Send. The model explores with its own tools and draws through Flow's, and Flow checks every box against the code.
+Flow never opens another chat window. Whatever you ask, draw, plan, review, watch or run, the model works inside Flow and the answer shows in Flow. If no model is set up to run inside Flow, nothing starts: Flow says so in one line and points you to **Flow: Manage models**. Where a model's own chat is connected, that message has one button, **Open in GitHub Copilot's chat** (or **Open in Cursor's chat**, and so on). Only that click puts your question in the other chat, and there you press Send yourself.
 
-When something needs code written, like fixing a review finding or a Code step on the workflow board, Flow hands it to your model as a task. The prompt lands in its chat, you press Send, and the model works as it normally would and tells Flow when it's done. Flow never writes code itself and holds no model key.
+You can also start from the other side. Copilot Chat, Cursor's agent, Claude Code, Codex, Cline, Roo Code, Windsurf, Continue and any other model that supports MCP can call Flow's drawing tools from their own chat once you connect them in **Flow: Manage models**: Copilot Chat and Cursor register with the editor and no file is written; Codex and Claude Code use their own `mcp add` command after you agree; Cline, Roo Code and Windsurf get one `flow` entry in their settings file after you see exactly what changes; for anything else Flow shows the entry to add yourself. Ask there, and the chart opens in Flow, checked against the code like any other.
+
+When something needs code written, like fixing a review finding or a Code step on the workflow board, Flow hands it to a command line model as a task. The model works in the background as it normally would and tells Flow when it's done. Flow never writes code itself and holds no model key.
 
 ## Quick start
 
@@ -76,7 +73,7 @@ Flow has no server for your code. Your code and questions go only to the model y
 | What you do | What leaves your machine, and where it goes |
 |---|---|
 | Chart or answer with Copilot inside Flow | What Flow reads to answer (file text, search hits, file and symbol names, and commit subjects and author names for a file's history, never email addresses), to your model's provider through VS Code: GitHub for Copilot, or the provider of a model you added with your own key. |
-| Chart or answer in a model's own chat | Whatever the model reads with its own tools, to that model's vendor, as when you use it directly. Flow's drawing tools run on your machine over a local pipe, with no network listener. |
+| Chart or answer you asked for from a model's own chat | Whatever the model reads with its own tools, to that model's vendor, as when you use it directly. Flow's drawing tools run on your machine over a local pipe, with no network listener. |
 | Chart or answer with a command line agent, or with Claude Code inside Flow | The files the agent reads, to that agent's vendor (Anthropic for Claude Code), with your existing sign-in. |
 | Task handed to your model (a fix, a reply, a workflow board step) | The task and its inputs, to that model's vendor, as when you use it directly. Flow removes recognised secrets from the inputs first. |
 | Chart this file | Nothing. |
@@ -98,8 +95,8 @@ Flow has no server for your code. Your code and questions go only to the model y
 **Read-only by default**
 
 - Explain, PR flow, Discover and chat questions never change your files, git or GitHub through Flow. Flow's own tools can't write, and Copilot inside Flow can call nothing else.
-- A model working in its own chat keeps its own tools and permissions. Flow asks it to only read, and after the chart warns you about any file that changed.
-- Code changes only when you hand a task to your model yourself, with **Fix**, **Fix All**, **Reply**, a workflow board step or a plan you execute, and press Send. "Execute plan" typed in your model's own chat starts nothing until you confirm in Flow's own dialog. The model works under its own permissions, as when you use it directly; Flow adds no sandbox and never presses Send. One thing is yours to grant: after your Allow for a folder, Flow starts Claude Code there in its own accept-edits mode for steps that change files. Flow never skips Claude Code's permission checks, and your deny rules still win.
+- A model you ask from its own chat keeps its own tools and permissions. Flow asks it to only read, and after the chart warns you about any file that changed.
+- Code changes only when you hand a task to your model yourself, with **Fix**, **Fix All**, **Reply**, a workflow board step or a plan you execute. "Execute plan" typed in your model's own chat starts nothing until you confirm in Flow's own dialog. The model works under its own permissions, as when you use it directly; Flow adds no sandbox. One thing is yours to grant: after your Allow for a folder, Flow starts Claude Code there in its own accept-edits mode for steps that change files. Flow never skips Claude Code's permission checks, and your deny rules still win.
 - The workflow board's pull request step asks before it commits and pushes, showing the branch, where it goes and the files.
 - Flow doesn't run in Restricted Mode, and checks workspace trust again before starting git or any other process.
 
@@ -130,7 +127,7 @@ Every setting has a working default. The ones you're most likely to change:
 
 | Setting | Default | What it does |
 |---|---|---|
-| `flowcode.ai.default` | `auto` | The model that builds charts, answers follow-ups and takes tasks. `auto` picks the best one in your editor. To change it without opening settings, pick a model in the chat's picker or a board's **Model** list and click **Set as default**. |
+| `flowcode.ai.default` | `auto` | The model that builds charts, answers follow-ups and takes tasks. `auto` picks the first model that is set up to run inside Flow: Copilot's models in VS Code, then Claude Code and the other command line models. It never picks a model's own chat. To change it without opening settings, pick a model in the chat's picker or a board's **Model** list and click **Set as default**. |
 | `flowcode.ai.backgroundModel` | empty | The model Copilot inside Flow uses, by id or family. Empty: Flow picks a capable one (not a mini, nano, small, haiku, flash or lite model when another is listed) and shows its name. |
 | `flowcode.ai.cliAgents` | `false` | Let Flow use the other command line agents you have installed (Codex, GitHub Copilot, Gemini), for charts and tasks. Claude Code inside Flow needs no setting. |
 | `flowcode.tasks.claudeEdits` | `ask` | `ask`: Flow asks once per folder before Claude Code may edit files for a step. `never`: Flow never asks and Claude Code follows your own Claude settings alone. Only your user setting counts. |
@@ -144,12 +141,13 @@ See the rest in the Settings UI under **Flow Code**.
 ## Limits
 
 - A chart is as good as the model that draws it. When too many of its steps fail the check, Flow says so and offers another model.
-- When a model works in its own chat, Flow can't see its reads or cost, and can't stop it; Stop ends the chart on Flow's side.
+- When you ask from a model's own chat, Flow can't see its reads or cost, and can't stop it; Stop ends the chart on Flow's side.
 - Cursor shares no models with extensions, so Copilot inside Flow is not offered there.
 - A chart with Copilot inside Flow uses at most 30 Copilot requests (160 for a whole repository). If the model repeats itself, keeps failing or stops finding anything new, Flow tells it so, then asks it to finish with what it has and says why the run ended. A request your provider fails is tried again a few times before the run stops.
-- Discover needs a model with tools of its own. When Copilot inside Flow is your default, Discover runs in Copilot Chat instead. What it can find depends on the tools and MCP servers your model has.
-- A task waits for you to press Send in your model's own chat. If nothing starts within 30 minutes, the prompt expires and you can copy it again.
-- Watched sources are checked only while your editor is open. With a model that works in its own chat, each check waits for you to press Send; a command line agent checks without you.
+- If a model isn't set up (not signed in, not allowed by VS Code, out of requests, not connected), Flow doesn't start on it: it says what is missing in one line and offers a model that is ready. After you sign in or install it, pick **Check again** in the message or in **Flow: Manage models**.
+- Discover, plans from links and questions with links need a model with tools of its own. When Copilot inside Flow is your default they run with a command line model such as Claude Code, and the answer names it. With none set up, nothing starts and Flow says what to connect. What a model can find depends on the tools and MCP servers it has.
+- A task needs a command line model. Copilot inside Flow can't take one, so with no command line model set up the step waits with one line saying so, **Copy prompt**, **Retry** and, where a chat is connected, **Open in …'s chat**. A prompt you opened or copied that nothing starts within 30 minutes expires, and you can copy it again.
+- Watched sources are checked only while your editor is open, by a command line model. With none set up, the watch shows that it needs you instead of opening a chat.
 - Charts made with Fast mode in an earlier version open read-only. **Rebuild** draws them again with your model.
 - Flow reads files on disk, so virtual workspaces aren't supported, and it skips files over 1 MB and binary files.
 
