@@ -25,7 +25,7 @@ Flow never quotes, displays, stores or sends the content of `.env` and similar f
 
 ## Your model's access
 
-Flow asks for no access of its own. It uses exactly what your model can already reach, with your model's own tools, MCP servers and sign-ins, and never stores or logs their tokens. Flow doesn't start your MCP servers or sign in to your tools; your model does, under its own settings and permissions. One permission is yours to give through Flow: the first time a step that changes files runs on Claude Code in a folder, Flow asks whether Claude may edit files there. With your Allow, Flow starts Claude Code in that folder in its own accept-edits mode (files in that folder can be created, changed, moved and deleted; other shell commands, the network and your deny rules still follow your Claude settings). Not now starts nothing. Flow reaches nothing more because of your answer. When Connect adds Flow to a model's settings file, it changes only Flow's own entry.
+Flow asks for no access of its own. It uses exactly what your model can already reach, with your model's own tools, MCP servers and sign-ins, and never stores or logs their tokens. Flow doesn't start your MCP servers or sign in to your tools; your model does, under its own settings and permissions. What a step that changes files may do on Claude Code is yours to set through Flow. With **Auto mode** on, which it is by default, Flow shows one notice the first time in each folder and then starts Claude Code there in its own auto permission mode: Claude edits files and runs commands without asking, and Claude Code checks each action first. With Auto mode off, Flow asks once per folder whether Claude may edit files there and once for each new shell command, and starts Claude Code in its accept-edits mode with the commands you allowed. In both, Flow refuses a short list of commands (administrator commands, deletes outside the folder, force pushes and pushes to main or master, publishing, disk tools, anything that reads saved sign-ins), your deny rules still win, and Flow never skips Claude Code's permission checks. Flow reaches nothing more because of your answers. When Connect adds Flow to a model's settings file, it changes only Flow's own entry.
 
 ## Optional usage counts
 
@@ -71,6 +71,8 @@ Every event also carries these fields:
 | `watch.checked` | When a check of a watched source ends | `result` |
 | `watch.answered` | When you answer a watch suggestion | `answer` |
 | `task.claude_edits` | When Flow asks whether Claude may edit files in a folder, and when you answer. Never the folder. | `answer` |
+| `task.claude_command` | When Flow asks whether Claude may run a shell command in a folder, when you answer, and when Flow refuses a command it never allows. Never the command or the folder. | `answer` |
+| `task.auto_mode` | When you turn auto mode on or off, and when you answer its first notice in a folder. Never the folder. | `action` |
 
 **Flow: See exactly what is sent** shows every value each field can take, and the events waiting to be sent right now.
 
@@ -92,7 +94,7 @@ When you open the workflow board's **+ Add** menu or add a skill to a board, Flo
 - **Models.** The `flow` entry Connect added to a model's settings. Remove it with **Disconnect** in **Manage models**.
 - **Secrets.** The GitHub sign-in, in VS Code's SecretStorage. Remove it with **Disconnect** in Flow's Accounts view. Keys and settings stored by an earlier version of Flow are deleted, unread, when Flow starts.
 - **Watches**, in the workspace's storage for Flow: each source's link, how often to check, the last check's short summary and excerpt (secrets removed), a waiting suggestion, the last few small changes, whether it asks first or applies automatically, and its last 20 automatic runs (what changed, what Flow did, when). **Stop watching** removes a watch; **Pause all watches** is kept for every window.
-- **The folders where you allowed Claude to edit files**, in the workspace's storage for Flow, never in your repository. Remove one with **Flow: Forget Claude edit permission for this folder**.
+- **What you let Claude do in a folder**: the folders where you answered OK to the auto mode notice or allowed Claude to edit files, and the shell commands you allowed in each. They are kept in the workspace's storage for Flow, never in your repository, and never sent anywhere. See and remove a folder's with **Flow: Forget what Claude may do in this folder**.
 - **Usage counts waiting to be sent**, only while sharing is on.
 - **Whether Flow told you it found no model**, so that notice shows only once.
 
